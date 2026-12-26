@@ -1,7 +1,7 @@
 # Architecture
 
 This document describes the major parts of the robot application, how it's organized,
-and how data flows through it.
+and how data flows through it. All changes were made in order to move away from WPILib Commands.
 
 ## Package map
 
