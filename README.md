@@ -155,3 +155,5 @@ constants from leaking into shared code.
 Hardware-facing classes are covered indirectly through fake IO implementations.
 Generated classes and build metadata are excluded from coverage because they are
 either generated or trivial glue.
+
+NOTE: This is the same information as found in ARCHITECTURE.md
