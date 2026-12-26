@@ -1,0 +1,70 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'jacoco'
+    alias(libs.plugins.wpilib)
+    alias(libs.plugins.spotless)
+    alias(libs.plugins.errorprone)
+    alias(libs.plugins.nullaway)
+}
+
+group = 'com.nicoletfear'
+version = providers.gradleProperty('projectVersion').getOrElse('2027.0.0-SNAPSHOT')
+description = 'FRC Team 4786 Nicolet FEAR robot code for the 2027 season'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(libs.versions.java.get())
+    }
+}
+
+// Build logic is split by concern. Keep this file focused on project identity,
+// dependencies, and the order in which conventions are applied.
+apply from: 'gradle/versioning.gradle'
+apply from: 'gradle/units.gradle'
+apply from: 'gradle/deploy.gradle'
+apply from: 'gradle/testing.gradle'
+apply from: 'gradle/quality.gradle'
+
+dependencies {
+    // Standalone units generator (compiled for Java 21, not the robot runtime).
+    unitsGeneratorImplementation libs.gson
+
+    // WPILib and vendor libraries.
+    annotationProcessor wpi.java.deps.wpilibAnnotations()
+    implementation wpi.java.deps.wpilib()
+    implementation wpi.java.vendor.java()
+
+    systemcoreDebug wpi.java.deps.wpilibJniDebug(wpi.platforms.systemcore)
+    systemcoreDebug wpi.java.vendor.jniDebug(wpi.platforms.systemcore)
+
+    systemcoreRelease wpi.java.deps.wpilibJniRelease(wpi.platforms.systemcore)
+    systemcoreRelease wpi.java.vendor.jniRelease(wpi.platforms.systemcore)
+
+    nativeDebug wpi.java.deps.wpilibJniDebug(wpi.platforms.desktop)
+    nativeDebug wpi.java.vendor.jniDebug(wpi.platforms.desktop)
+    simulationDebug wpi.sim.enableDebug()
+
+    nativeRelease wpi.java.deps.wpilibJniRelease(wpi.platforms.desktop)
+    nativeRelease wpi.java.vendor.jniRelease(wpi.platforms.desktop)
+    simulationRelease wpi.sim.enableRelease()
+
+    // AdvantageKit annotation processor version is sourced from its vendordep.
+    def akitJson = new groovy.json.JsonSlurper().parseText(new File(projectDir.getAbsolutePath() + "/vendordeps/AdvantageKit.json").text)
+    annotationProcessor "org.littletonrobotics.akit:akit-processor:$akitJson.version"
+
+    // Null-safety annotations and compile-time analysis.
+    implementation libs.jspecify
+    errorprone libs.errorprone.core
+    errorprone libs.nullaway.core
+
+    // Logging backend for desktop tests and simulation.
+    implementation libs.slf4j.simple
+
+    // Tests.
+    testImplementation libs.archunit.junit5
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly libs.junit.platform.launcher
+    testImplementation sourceSets.unitsGenerator.output
+    testImplementation libs.gson
+}

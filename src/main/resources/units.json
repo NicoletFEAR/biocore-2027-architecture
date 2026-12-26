@@ -1,0 +1,433 @@
+{
+    "package": "com.nicoletfear.lib.units",
+    "quantities": [
+        {
+            "name": "Distance",
+            "dimension": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "m",
+            "units": {
+                "Meters": 1,
+                "Inches": 0.0254
+            },
+            "wpiUnits": {
+                "measureType": "Distance",
+                "unitName": "Meters"
+            }
+        },
+        {
+            "name": "Mass",
+            "dimension": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "kg",
+            "units": {
+                "Kilograms": 1
+            }
+        },
+        {
+            "name": "Time",
+            "dimension": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "s",
+            "units": {
+                "Seconds": 1
+            },
+            "wpiUnits": {
+                "measureType": "Time",
+                "unitName": "Seconds"
+            },
+            "unitCode": [
+                "public Timestamp timestamp(double time) { return new Timestamp(time * inBaseUnits); }"
+            ]
+        },
+        {
+            "name": "Current",
+            "dimension": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "A",
+            "units": {
+                "Amps": 1
+            },
+            "wpiUnits": {
+                "measureType": "Current",
+                "unitName": "Amps"
+            }
+        },
+        {
+            "name": "Temperature",
+            "dimension": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "K",
+            "units": {
+                "Kelvin": 1
+            },
+            "wpiUnits": {
+                "measureType": "Temperature",
+                "unitName": "Kelvin"
+            }
+        },
+        {
+            "name": "Amount",
+            "dimension": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "mol",
+            "units": {
+                "Moles": 1
+            }
+        },
+        {
+            "name": "Light",
+            "dimension": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+            ],
+            "baseUnitSymbol": "cd",
+            "units": {
+                "Candelas": 1
+            }
+        },
+        {
+            "name": "Angle",
+            "dimension": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+            ],
+            "baseUnitSymbol": "rad",
+            "units": {
+                "Radians": 1,
+                "Rotations": 6.283185307179586,
+                "Degrees": 0.017453292519943295
+            },
+            "wpiUnits": {
+                "measureType": "Angle",
+                "unitName": "Radians"
+            },
+            "imports": [
+                "org.wpilib.math.geometry.Rotation2d"
+            ],
+            "quantityCode": [
+                "public Rotation2d toRotation() { return Rotation2d.fromRadians(value); }"
+            ],
+            "unitCode": [
+                "public static Angle ofRotation(Rotation2d rotation) { return Radians.of(rotation.getRadians()); }"
+            ]
+        },
+        {
+            "name": "Frequency",
+            "dimension": [
+                0,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "Hz",
+            "units": {
+                "Hertz": 1
+            },
+            "wpiUnits": {
+                "measureType": "Frequency",
+                "unitName": "Hertz"
+            }
+        },
+        {
+            "name": "Anglement",
+            "dimension": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+            ],
+            "baseUnitSymbol": "rad⋅s",
+            "units": {
+                "RadianSeconds": 1
+            }
+        },
+        {
+            "name": "Velocity",
+            "dimension": [
+                1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "m/s",
+            "units": {
+                "MetersPerSecond": 1
+            },
+            "wpiUnits": {
+                "measureType": "LinearVelocity",
+                "unitName": "MetersPerSecond"
+            }
+        },
+        {
+            "name": "AngularVelocity",
+            "dimension": [
+                0,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                1
+            ],
+            "baseUnitSymbol": "rad/s",
+            "units": {
+                "RadiansPerSecond": 1,
+                "RotationsPerSecond": 6.283185307179586,
+                "RotationsPerMinute": 0.10471975511965977
+            },
+            "wpiUnits": {
+                "measureType": "AngularVelocity",
+                "unitName": "RadiansPerSecond"
+            }
+        },
+        {
+            "name": "AngularAcceleration",
+            "dimension": [
+                0,
+                0,
+                -2,
+                0,
+                0,
+                0,
+                0,
+                1
+            ],
+            "baseUnitSymbol": "rad/s²",
+            "units": {
+                "RadiansPerSecondSquared": 1,
+                "RotationsPerSecondSquared": 6.283185307179586
+            },
+            "wpiUnits": {
+                "measureType": "AngularAcceleration",
+                "unitName": "RadiansPerSecondPerSecond",
+                "constant": "RadiansPerSecondSquared"
+            }
+        },
+        {
+            "name": "MomentOfInertia",
+            "dimension": [
+                2,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "kg⋅m²",
+            "units": {
+                "KilogramSquareMeters": 1
+            },
+            "wpiUnits": {
+                "measureType": "MomentOfInertia",
+                "unitName": "KilogramSquareMeters"
+            }
+        },
+        {
+            "name": "Torque",
+            "dimension": [
+                2,
+                1,
+                -2,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "N⋅m",
+            "units": {
+                "NewtonMeters": 1
+            },
+            "wpiUnits": {
+                "measureType": "Torque",
+                "unitName": "NewtonMeters"
+            }
+        },
+        {
+            "name": "ActionPerAngle",
+            "dimension": [
+                2,
+                1,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                -1
+            ],
+            "baseUnitSymbol": "J/Hz/rad",
+            "units": {
+                "JoulesPerHertzPerRadian": 1
+            }
+        },
+        {
+            "name": "MagneticFlux",
+            "dimension": [
+                2,
+                1,
+                -2,
+                -1,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "Wb",
+            "units": {
+                "Webers": 1
+            }
+        },
+        {
+            "name": "Voltage",
+            "dimension": [
+                2,
+                1,
+                -3,
+                -1,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "V",
+            "units": {
+                "Volts": 1
+            },
+            "wpiUnits": {
+                "measureType": "Voltage",
+                "unitName": "Volts"
+            }
+        },
+        {
+            "name": "MagneticFluxPerAngle",
+            "dimension": [
+                2,
+                1,
+                -2,
+                -1,
+                0,
+                0,
+                0,
+                -1
+            ],
+            "baseUnitSymbol": "Wb/rad",
+            "units": {
+                "WebersPerRadian": 1
+            }
+        },
+        {
+            "name": "VoltageVelocity",
+            "dimension": [
+                2,
+                1,
+                -4,
+                -1,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "V/s",
+            "units": {
+                "VoltsPerSecond": 1
+            }
+        },
+        {
+            "name": "Resistance",
+            "dimension": [
+                2,
+                1,
+                -3,
+                -2,
+                0,
+                0,
+                0,
+                0
+            ],
+            "baseUnitSymbol": "Ω",
+            "units": {
+                "Ohms": 1
+            },
+            "wpiUnits": {
+                "measureType": "Resistance",
+                "unitName": "Ohms"
+            }
+        }
+    ]
+}

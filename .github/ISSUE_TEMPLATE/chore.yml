@@ -1,0 +1,36 @@
+name: Chore
+description: Propose a change that doesn't directly affect robot capability, like a refactoring or a dependency update.
+title: "[Chore]: "
+type: "Chore"
+labels: ["triage"]
+assignees: []
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: What type of chore is this?
+      options:
+        - Dependency Update
+        - Refactoring
+        - CI/CD & Build
+        - Testing
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs to be done?
+      description: Provide a clear, concise description of the task.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Why is this needed?
+      description: Explain the context, benefit, or technical debt being addressed.
+    validations:
+      required: true
