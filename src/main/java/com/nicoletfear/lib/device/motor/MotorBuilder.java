@@ -1,4 +1,3 @@
-
 package com.nicoletfear.lib.device.motor;
 
 import static com.nicoletfear.lib.units.AngleUnit.Degrees;
@@ -63,8 +62,8 @@ public record MotorBuilder(
     /**
      * Creates a motor configuration with default settings.
      *
-     * <p>Ratios default to 1.0, neutral mode defaults to brake, current limits default to 120 A and 70 A,
-     * and optional settings default to null.
+     * <p>Ratios default to 1.0, neutral mode defaults to brake, current limits default to 120 A and 70 A, and optional
+     * settings default to null.
      *
      * @param id CAN ID and bus of the motor
      * @param simulationManager simulation manager used by the motor
@@ -519,9 +518,9 @@ public record MotorBuilder(
     /**
      * Creates a CTRE Phoenix 6 configuration from the stored motor settings.
      *
-     * <p>Configures feedback ratios, neutral mode, inversion, Slot 0 gains, current limits, and Motion Magic
-     * cruise velocity and acceleration. Motion Magic values are fixed at 100 rotations per second and
-     * 100 rotations per second squared.
+     * <p>Configures feedback ratios, neutral mode, inversion, Slot 0 gains, current limits, and Motion Magic cruise
+     * velocity and acceleration. Motion Magic values are fixed at 100 rotations per second and 100 rotations per second
+     * squared.
      *
      * <p>Software limits and remote CANcoder feedback are configured when their corresponding values are provided.
      *
