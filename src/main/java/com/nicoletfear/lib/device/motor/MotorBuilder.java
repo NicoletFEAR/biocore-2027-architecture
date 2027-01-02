@@ -2,16 +2,20 @@ package com.nicoletfear.lib.device.motor;
 
 import static com.nicoletfear.lib.units.AngularAccelerationUnit.RotationsPerSecondSquared;
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
+import static com.nicoletfear.lib.units.CurrentUnit.Amps;
 
+import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
 import com.ctre.phoenix6.configs.FeedbackConfigs;
 import com.ctre.phoenix6.configs.MotionMagicConfigs;
 import com.ctre.phoenix6.configs.MotorOutputConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.FeedbackSensorSourceValue;
+import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.simulation.SimulationManager;
+import com.nicoletfear.lib.units.Current;
 import org.jspecify.annotations.Nullable;
 import org.wpilib.framework.RobotBase;
 
@@ -41,6 +45,9 @@ public record MotorBuilder(
         double radianToMeterRatio,
         NeutralModeValue neutralMode,
         FeedforwardValues feedforwardValues,
+        Current statorCurrentLimit,
+        Current supplyCurrentLimit,
+        InvertedValue inverted,
         @Nullable MotorAlignmentValue alignment,
         @Nullable CanId remoteCanCoderId) {
 
@@ -55,7 +62,19 @@ public record MotorBuilder(
      * @param feedforwardValues PID and feedforward gains for the motor
      */
     public MotorBuilder(CanId id, SimulationManager simulationManager, FeedforwardValues feedforwardValues) {
-        this(id, simulationManager, 1.0, 1.0, 1.0, NeutralModeValue.Brake, feedforwardValues, null, null);
+        this(
+                id,
+                simulationManager,
+                1.0,
+                1.0,
+                1.0,
+                NeutralModeValue.Brake,
+                feedforwardValues,
+                Amps.of(120),
+                Amps.of(70),
+                InvertedValue.CounterClockwise_Positive,
+                null,
+                null);
     }
 
     /**
@@ -72,6 +91,9 @@ public record MotorBuilder(
                 radianToMeterRatio,
                 neutralMode,
                 feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                inverted,
                 alignment,
                 remoteCanCoderId);
     }
@@ -91,6 +113,9 @@ public record MotorBuilder(
                 radianToMeterRatio,
                 neutralMode,
                 feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                inverted,
                 alignment,
                 remoteCanCoderId);
     }
@@ -110,6 +135,9 @@ public record MotorBuilder(
                 radianToMeterRatio,
                 neutralMode,
                 feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                inverted,
                 alignment,
                 remoteCanCoderId);
     }
@@ -129,6 +157,9 @@ public record MotorBuilder(
                 radianToMeterRatio,
                 neutralMode,
                 feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                inverted,
                 alignment,
                 remoteCanCoderId);
     }
@@ -148,6 +179,9 @@ public record MotorBuilder(
                 radianToMeterRatio,
                 neutralMode,
                 feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                inverted,
                 alignment,
                 remoteCanCoderId);
     }
@@ -166,6 +200,9 @@ public record MotorBuilder(
                 radianToMeterRatio,
                 neutralMode,
                 feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                inverted,
                 alignment,
                 remoteCanCoderId);
     }
@@ -184,6 +221,9 @@ public record MotorBuilder(
                 radianToMeterRatio,
                 neutralMode,
                 feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                inverted,
                 alignment,
                 remoteCanCoderId);
     }
@@ -202,6 +242,9 @@ public record MotorBuilder(
                 radianToMeterRatio,
                 neutralMode,
                 feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                inverted,
                 alignment,
                 remoteCanCoderId);
     }
@@ -216,6 +259,9 @@ public record MotorBuilder(
                 radianToMeterRatio,
                 neutralMode,
                 feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                inverted,
                 null,
                 remoteCanCoderId);
     }
@@ -235,6 +281,9 @@ public record MotorBuilder(
                 radianToMeterRatio,
                 neutralMode,
                 feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                inverted,
                 alignment,
                 remoteCanCoderId);
     }
@@ -249,6 +298,9 @@ public record MotorBuilder(
                 radianToMeterRatio,
                 neutralMode,
                 feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                inverted,
                 alignment,
                 null);
     }
@@ -257,8 +309,8 @@ public record MotorBuilder(
      * Creates a CTRE Phoenix 6 configuration using the values stored in this motor configuration.
      *
      * <p>The returned configuration sets the motor's neutral mode, sensor to mechanism ratio, rotor to sensor ratio,
-     * Slot 0 PID and feedforward gains, and Motion Magic cruise velocity and acceleration (hardcoded to 100 rotations
-     * per second and 100 rotations per second squared).
+     * Slot 0 PID and feedforward gains, current limits, and Motion Magic cruise velocity and acceleration (hardcoded to
+     * 100 rotations per second and 100 rotations per second squared).
      *
      * @return a configured {@link TalonFXConfiguration}
      */
@@ -271,7 +323,14 @@ public record MotorBuilder(
                 .withSlot0(feedforwardValues.getSlot0Configs())
                 .withMotionMagic(new MotionMagicConfigs()
                         .withMotionMagicAcceleration(RotationsPerSecondSquared.raw(100.0))
-                        .withMotionMagicCruiseVelocity(RotationsPerSecond.raw(100.0)));
+                        .withMotionMagicCruiseVelocity(RotationsPerSecond.raw(100.0)))
+                .withCurrentLimits(new CurrentLimitsConfigs()
+                        .withStatorCurrentLimitEnable(true)
+                        .withSupplyCurrentLimitEnable(true)
+                        .withStatorCurrentLimit(statorCurrentLimit.in(Amps))
+                        .withSupplyCurrentLimit(supplyCurrentLimit.in(Amps)))
+                .withMotorOutput(new MotorOutputConfigs()
+                        .withInverted(inverted));
 
         if (remoteCanCoderId != null) {
             result.Feedback.FeedbackRemoteSensorID = remoteCanCoderId.id();
