@@ -1,5 +1,6 @@
 package com.nicoletfear.lib.device.motor;
 
+import static com.nicoletfear.lib.units.AngleUnit.Degrees;
 import static com.nicoletfear.lib.units.AngularAccelerationUnit.RotationsPerSecondSquared;
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
 import static com.nicoletfear.lib.units.CurrentUnit.Amps;
@@ -8,6 +9,7 @@ import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
 import com.ctre.phoenix6.configs.FeedbackConfigs;
 import com.ctre.phoenix6.configs.MotionMagicConfigs;
 import com.ctre.phoenix6.configs.MotorOutputConfigs;
+import com.ctre.phoenix6.configs.SoftwareLimitSwitchConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.FeedbackSensorSourceValue;
 import com.ctre.phoenix6.signals.InvertedValue;
@@ -15,6 +17,7 @@ import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.simulation.SimulationManager;
+import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.lib.units.Current;
 import org.jspecify.annotations.Nullable;
 import org.wpilib.framework.RobotBase;
@@ -47,6 +50,8 @@ public record MotorBuilder(
         FeedforwardValues feedforwardValues,
         Current statorCurrentLimit,
         Current supplyCurrentLimit,
+        @Nullable Angle softForwardLimit,
+        @Nullable Angle softReverseLimit,
         InvertedValue inverted,
         @Nullable MotorAlignmentValue alignment,
         @Nullable CanId remoteCanCoderId) {
@@ -72,6 +77,8 @@ public record MotorBuilder(
                 feedforwardValues,
                 Amps.of(120),
                 Amps.of(70),
+                null,
+                null,
                 InvertedValue.CounterClockwise_Positive,
                 null,
                 null);
@@ -93,6 +100,8 @@ public record MotorBuilder(
                 feedforwardValues,
                 statorCurrentLimit,
                 supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
                 inverted,
                 alignment,
                 remoteCanCoderId);
@@ -115,6 +124,8 @@ public record MotorBuilder(
                 feedforwardValues,
                 statorCurrentLimit,
                 supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
                 inverted,
                 alignment,
                 remoteCanCoderId);
@@ -137,6 +148,8 @@ public record MotorBuilder(
                 feedforwardValues,
                 statorCurrentLimit,
                 supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
                 inverted,
                 alignment,
                 remoteCanCoderId);
@@ -159,6 +172,8 @@ public record MotorBuilder(
                 feedforwardValues,
                 statorCurrentLimit,
                 supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
                 inverted,
                 alignment,
                 remoteCanCoderId);
@@ -181,6 +196,8 @@ public record MotorBuilder(
                 feedforwardValues,
                 statorCurrentLimit,
                 supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
                 inverted,
                 alignment,
                 remoteCanCoderId);
@@ -202,6 +219,8 @@ public record MotorBuilder(
                 feedforwardValues,
                 statorCurrentLimit,
                 supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
                 inverted,
                 alignment,
                 remoteCanCoderId);
@@ -223,6 +242,134 @@ public record MotorBuilder(
                 feedforwardValues,
                 statorCurrentLimit,
                 supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
+                inverted,
+                alignment,
+                remoteCanCoderId);
+    }
+
+    public MotorBuilder withStatorCurrentLimit(Current statorCurrentLimit) {
+        return new MotorBuilder(
+                id,
+                simulationManager,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
+                inverted,
+                alignment,
+                remoteCanCoderId);
+    }
+
+    public MotorBuilder withSupplyCurrentLimit(Current supplyCurrentLimit) {
+        return new MotorBuilder(
+                id,
+                simulationManager,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
+                inverted,
+                alignment,
+                remoteCanCoderId);
+    }
+
+    public MotorBuilder withSoftForwardLimit(Angle softForwardLimit) {
+        return new MotorBuilder(
+                id,
+                simulationManager,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
+                inverted,
+                alignment,
+                remoteCanCoderId);
+    }
+
+    public MotorBuilder withoutSoftForwardLimit() {
+        return new MotorBuilder(
+                id,
+                simulationManager,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                null,
+                softReverseLimit,
+                inverted,
+                alignment,
+                remoteCanCoderId);
+    }
+
+    public MotorBuilder withSoftReverseLimit(Angle softReverseLimit) {
+        return new MotorBuilder(
+                id,
+                simulationManager,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
+                inverted,
+                alignment,
+                remoteCanCoderId);
+    }
+
+    public MotorBuilder withoutSoftReverseLimit() {
+        return new MotorBuilder(
+                id,
+                simulationManager,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                softForwardLimit,
+                null,
+                inverted,
+                alignment,
+                remoteCanCoderId);
+    }
+
+    public MotorBuilder withInverted(InvertedValue inverted) {
+        return new MotorBuilder(
+                id,
+                simulationManager,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                statorCurrentLimit,
+                supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
                 inverted,
                 alignment,
                 remoteCanCoderId);
@@ -244,6 +391,8 @@ public record MotorBuilder(
                 feedforwardValues,
                 statorCurrentLimit,
                 supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
                 inverted,
                 alignment,
                 remoteCanCoderId);
@@ -261,6 +410,8 @@ public record MotorBuilder(
                 feedforwardValues,
                 statorCurrentLimit,
                 supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
                 inverted,
                 null,
                 remoteCanCoderId);
@@ -283,6 +434,8 @@ public record MotorBuilder(
                 feedforwardValues,
                 statorCurrentLimit,
                 supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
                 inverted,
                 alignment,
                 remoteCanCoderId);
@@ -300,6 +453,8 @@ public record MotorBuilder(
                 feedforwardValues,
                 statorCurrentLimit,
                 supplyCurrentLimit,
+                softForwardLimit,
+                softReverseLimit,
                 inverted,
                 alignment,
                 null);
@@ -329,8 +484,19 @@ public record MotorBuilder(
                         .withSupplyCurrentLimitEnable(true)
                         .withStatorCurrentLimit(statorCurrentLimit.in(Amps))
                         .withSupplyCurrentLimit(supplyCurrentLimit.in(Amps)))
-                .withMotorOutput(new MotorOutputConfigs()
-                        .withInverted(inverted));
+                .withMotorOutput(new MotorOutputConfigs().withInverted(inverted));
+
+        if (softForwardLimit != null) {
+            result.SoftwareLimitSwitch = new SoftwareLimitSwitchConfigs()
+                    .withForwardSoftLimitEnable(true)
+                    .withForwardSoftLimitThreshold(softForwardLimit.in(Degrees));
+        }
+
+        if (softReverseLimit != null) {
+            result.SoftwareLimitSwitch = new SoftwareLimitSwitchConfigs()
+                    .withReverseSoftLimitEnable(true)
+                    .withReverseSoftLimitThreshold(softReverseLimit.in(Degrees));
+        }
 
         if (remoteCanCoderId != null) {
             result.Feedback.FeedbackRemoteSensorID = remoteCanCoderId.id();
